@@ -1,0 +1,131 @@
+:root {
+  --ink: #193635;
+  --muted: #5d706f;
+  --paper: #f4f6f4;
+  --rule: #dfe6e2;
+  --green: #006653;
+  --tint: #e4f3eb;
+  --warm: #955320;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+button, input { color: inherit; font: inherit; border: 1px solid var(--rule); background: white; border-radius: 9px; padding: 8px 13px }
+button { cursor: pointer; font-weight: 550; white-space: nowrap }
+button:enabled:hover { background: #edf6f1; border-color: #94afa4 }
+button:disabled { opacity: .44; cursor: default }
+:focus-visible { outline: 2px solid #159a74; outline-offset: 2px }
+button.primary { background: var(--green); border-color: var(--green); color: #fff }
+button.primary:enabled:hover { background: #034f41 }
+.wrap { width: min(1300px, 94%); margin: auto }
+header { background: #fff; border-bottom: 1px solid var(--rule) }
+.head, .line, .intro, .mode, .brand, .controls, form, .events { display: flex; align-items: center; gap: 8px }
+.head, .line, .intro { justify-content: space-between }
+.head { height: 70px }
+.brand { font-size: 21px; font-weight: 750; gap: 11px }
+.brand span { font-weight: 500; font-size: 16px; color: var(--muted) }
+.mode { color: var(--green); font-weight: 550; font-size: 13px }
+.mode i { display: inline-block; width: 8px; height: 8px; background: #169870; border-radius: 100% }
+.mode span, small, p, footer { color: var(--muted) }
+.intro { padding: 23px 0 }
+h1 { font-size: 27px; letter-spacing: -.5px }
+h2 { font-size: 17px; font-weight: 670 }
+h3 { font-size: 13px; margin: 13px 0 5px; color: var(--muted); font-weight: 500 }
+.layout { display: grid; grid-template-columns: 231px minmax(0,1fr) 280px; align-items: start; gap: 17px }
+.panel { border: 1px solid var(--rule); background: white; border-radius: 18px; box-shadow: 0 2px 6px #20423804; overflow: hidden }
+.scenarios { padding: 16px 12px }
+.scenarios h2 { padding: 0 6px 13px }
+.count { color: var(--muted); font-size: 13px; font-weight: 500; margin-left: 5px }
+#scenes button { background: none; width: 100%; border: 1px solid transparent; display: flex; align-items: baseline; gap: 11px; padding: 12px 10px; text-align: left; border-radius: 11px }
+#scenes button:hover { background: var(--paper) }
+#scenes button[aria-pressed=true] { color: var(--green); background: var(--tint) }
+#scenes small { display: block; font-size: 12px; font-weight: 400; margin-top: 2px }
+.num, #clock, .stamp { font: 12px/1.5 ui-monospace, Menlo, monospace }
+.num { color: #6d817c }
+#blank { margin-top: 14px; width: 100%; color: var(--green) }
+.centerHead { padding: 20px 22px 0; border-bottom: 1px solid var(--rule) }
+.centerHead h2 { font-size: 20px }
+#goal { font-size: 13px; margin-top: 6px; min-height: 42px }
+#clock { color: var(--muted); background: var(--paper); padding: 4px 9px; border-radius: 5px }
+.tabs { margin-top: 6px }
+.tabs button { padding: 8px 0 9px; margin-right: 19px; color: var(--muted); border: none; border-bottom: 2px solid transparent; border-radius: 0 }
+.tabs button[aria-pressed=true] { color: var(--green); border-color: var(--green) }
+#status { font-size: 12px; background: var(--tint); color: var(--green); padding: 3px 9px; border-radius: 6px; margin-bottom: 6px }
+#status.warn { background: #fff1de; color: var(--warm) }
+#feed { height: clamp(245px,34vh,420px); overflow-y: auto; padding: 16px 22px; overflow-wrap: anywhere; background: #fcfdfc; scrollbar-width: thin }
+.bubble { margin: 2px 0 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px }
+.bubble .text { padding: 11px 14px; max-width: 89%; background: var(--tint); font-size: 15px; border-radius: 4px 15px 15px 15px; color: #164436 }
+.bubble.customer { align-items: flex-end }
+.customer .text { color: var(--ink); background: #eef1f5; border-radius: 15px 4px 15px 15px }
+.cancelled .text { background: #f4f4f0; color: var(--muted); text-decoration: line-through }
+.paused .text { background: #fff2df; color: var(--warm) }
+.bubble small { font-size: 12px }
+.marker { color: var(--muted); font-size: 13px; padding: 7px; text-align: center }
+.empty { margin: 52px auto 0; max-width: 285px; text-align: center; color: var(--muted) }
+.event { display: grid; grid-template-columns: 65px 86px 1fr; gap: 7px; padding: 9px 0; font-size: 13px; border-bottom: 1px solid var(--rule) }
+.event b { color: var(--green) }
+.stamp { color: var(--muted) }
+.player { padding: 13px 22px 16px; border-top: 1px solid var(--rule) }
+.progress { color: var(--muted); font-size: 13px }
+#step { flex: none }
+progress { appearance: none; width: 100%; height: 5px; display: block; margin: 9px 0 15px; border: none; accent-color: var(--green) }
+progress::-webkit-progress-bar { background: #edf1ef; border-radius: 9px }
+progress::-webkit-progress-value { background: #188368; border-radius: 9px }
+.controls #auto { margin-left: auto; min-width: 110px }
+.composer { padding: 15px 22px 17px; border-top: 1px solid var(--rule) }
+form { margin: 11px 0 }
+input { flex: 1; min-width: 0; width: 0; background: #fcfdfc; padding: 10px 12px }
+.events { flex-wrap: wrap; gap: 5px }
+.events button { font-size: 12px; padding: 4px 8px; color: var(--muted) }
+.facts, .why { padding: 18px 20px }
+.facts h2 { margin-bottom: 12px }
+.facts .line { padding: 5px 0; font-size: 14px }
+.facts .line span { color: var(--muted) }
+.tasks { margin-top: 13px; border-top: 1px solid var(--rule) }
+.task { display: block; padding: 5px 9px; border-radius: 6px; font-weight: 550; font-size: 13px; margin-top: 4px; background: var(--paper) }
+#pending .task, #open .task { background: #fff2df; color: var(--warm) }
+#done .task { background: var(--tint); color: var(--green) }
+.why { margin-top: 15px; background: #123e39; color: #f5faf8; border-color: #123e39 }
+.pulse { font-size: 25px; color: #b3f2ad }
+#reason { margin-top: 4px; color: #deefe8; min-height: 60px; font-size: 14px }
+.stats { display: flex; gap: 10px; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid #47716b; color: #c7ded6; font-size: 12px }
+.stats b { font-size: 20px; display: block; color: white; font-weight: 550 }
+footer { font-size: 12px; padding: 18px 0 26px }
+[hidden] { display: none !important }
+@media(max-width:1120px){
+  .layout { grid-template-columns: minmax(0,1fr) 263px }
+  .scenarios { grid-column: 1/-1; display:flex; gap: 8px; padding: 9px 11px; align-items: center }
+  .scenarios h2, #scenes small, .num { display: none }
+  #scenes { display: flex; overflow-x: auto; flex: 1; scrollbar-width: thin }
+  #scenes button { padding: 8px 11px; width: auto }
+  #blank { width: auto; margin: 0; padding: 7px 10px }
+}
+@media(max-width:770px){
+  .layout { display: block }
+  .wrap { width: min(96%,635px) }
+  .intro { padding: 13px 5px; gap: 5px }
+  .intro p { display: none }
+  .intro h1 { font-size: 21px }
+  .head { height: 56px; padding: 0 6px }
+  .brand { font-size: 18px }
+  .brand span { font-size: 14px }
+  .mode span { display: none }
+  .panel { border-radius: 13px }
+  .center, aside { margin-top: 11px }
+  .centerHead { padding: 15px 13px 0 }
+  .centerHead h2 { font-size: 17px }
+  .player, .composer, #feed, .facts, .why { padding: 13px }
+  #feed { height: 245px }
+  .controls, form { gap: 5px }
+  button { padding: 8px 9px; font-size: 13px }
+  .controls #auto { min-width: 0 }
+  aside { display: grid; gap: 11px }
+  .why { grid-row: 1; margin: 0 }
+  .event { grid-template-columns: 54px 68px 1fr }
+  #clock { font-size: 11px }
+  #reason { min-height: 0 }
+  footer { padding: 16px 8px }
+}

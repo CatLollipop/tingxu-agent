@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>听序 Tingxu · 对话演练台</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script src="src/interpret.js" defer></script>
+  <script src="src/agent.js" defer></script>
+  <script src="src/scenarios.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="12" fill="#143d38"/><path d="M9 18v5m5.5-11v16M20 8v24m5.5-18v12M31 17v5" stroke="#bef7bf" stroke-width="3" stroke-linecap="round"/></svg>听序 <span>Tingxu</span></div>
+    <div class="mode"><i></i>离线演练 <span>·</span> <span>PoC 0.1</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro"><div><h1>对话演练台</h1><p>模拟一通汽车咨询电话，观察智能体何时听、何时说、还欠客户什么答复。</p></div>
+    <button id="export">↓　导出记录</button>
+  </div>
+  <div class="layout">
+    <nav class="panel scenarios" aria-label="选择演练">
+      <h2>测试场景 <span class="count" id="sceneCount"></span></h2>
+      <div id="scenes"></div>
+      <button id="blank">＋　自由演练</button>
+    </nav>
+    <section class="panel center" aria-label="演练过程">
+      <div class="centerHead">
+        <div class="line"><h2 id="title"></h2><span id="clock"></span></div>
+        <p id="goal"></p>
+        <div class="line tabs">
+          <div><button id="chatTab" aria-pressed="true">对话</button><button id="logTab" aria-pressed="false">事件记录</button></div>
+          <span id="status" role="status"></span>
+        </div>
+      </div>
+      <div id="feed" tabindex="0" aria-label="本通演练内容"></div>
+      <div class="player" id="player">
+        <div class="line progress"><span id="nextLabel"></span><span id="step"></span></div>
+        <progress id="bar" aria-label="事件进度"></progress>
+        <div class="controls">
+          <button id="restart" title="回到场景开头">↺ 重置</button>
+          <button id="back">上一步</button>
+          <button id="next">下一步</button>
+          <button id="auto" class="primary">▶ 自动演练</button>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="line"><b>扮演客户</b><small id="manualHint">输入后从当前状态接管</small></div>
+        <form id="say">
+          <input id="text" maxlength="500" aria-label="客户表达" autocomplete="off" placeholder="试试「不对，我想看杭州的店」">
+          <button type="button" id="partial">临时稿</button>
+          <button class="primary" id="final">发终稿</button>
+        </form>
+        <div class="events" id="events">
+          <button id="audio">模拟播放</button><button id="noise">疑似开口</button><button id="quiet">确认为噪声</button>
+          <button id="tick">等 2 秒</button><button id="hangup">挂断</button>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <section class="panel facts">
+        <h2>工作记忆</h2>
+        <div class="line"><span>关注车型</span><b id="model"></b></div>
+        <div class="line"><span>所在城市</span><b id="city"></b></div>
+        <div class="line"><span>回电意愿</span><b id="callback"></b></div>
+        <div class="tasks"><h3>待回答</h3><div id="pending"></div><h3>已完整播答</h3><div id="done"></div><h3>仍需核实</h3><div id="open"></div></div>
+      </section>
+      <section class="panel why">
+        <div class="line"><h2>最近的决策</h2><span class="pulse">∿</span></div>
+        <div id="reason"></div>
+        <div class="stats" id="stats"></div>
+      </section>
+    </aside>
+  </div>
+  <footer>使用虚构资料与模拟时钟。演练不录音、不拨号、不调用外部模型。播放和完播均为模拟事件，时间不能用于估算真实电话延迟。</footer>
+</main>
+</body>
+</html>

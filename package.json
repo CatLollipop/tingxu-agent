@@ -1,0 +1,11 @@
+{
+  "name": "tingxu-agent",
+  "version": "0.1.0",
+  "description": "听序 · 可回放的语音智能体行为实验室",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "replay": "node tools/replay.js"
+  }
+}
