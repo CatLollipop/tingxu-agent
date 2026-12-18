@@ -1,0 +1,29 @@
+.typing-bubble {
+  display:grid;
+}
+
+.typing-bubble::before {
+  content:attr(data-typing-text);
+  visibility:hidden;
+  user-select:none;
+  pointer-events:none;
+  grid-area:1/1;
+}
+
+.typing-bubble > .text-type {
+  grid-area:1/1;
+  align-self:start;
+  min-width:0;
+}
+
+.bubble .text-type,.capture .text-type {
+  overflow-wrap:anywhere;
+}
+
+.bubble .text-type__cursor,.capture .text-type__cursor {
+  color:var(--green);
+}
+
+.text-type__sr {
+  user-select:none;
+}

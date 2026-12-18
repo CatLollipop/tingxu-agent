@@ -1,0 +1,670 @@
+[
+  {
+    "id": "H01",
+    "group": "口语单问",
+    "turns": [
+      "我就想心里有个底，云舟挑最便宜那款，车价从多少往上走？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "云舟",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "只问云舟起售价。"
+  },
+  {
+    "id": "H02",
+    "group": "口语单问",
+    "turns": [
+      "星野连开车的也算上，一车总共能坐几个人啊？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "seats",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "问总座位数。"
+  },
+  {
+    "id": "H03",
+    "group": "口语单问",
+    "turns": [
+      "我人在武汉，去你们体验店，导航里敲哪条路几号？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "store",
+      "model": null,
+      "city": "武汉",
+      "noCallback": false
+    },
+    "why": "需要武汉体验店的地址。"
+  },
+  {
+    "id": "H04",
+    "group": "口语单问",
+    "turns": [
+      "得下了班才能去。杭州那家店晚上几点打烊？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "hours",
+      "model": null,
+      "city": "杭州",
+      "noCallback": false
+    },
+    "why": "问杭州闭店时间。"
+  },
+  {
+    "id": "H05",
+    "group": "资料边界",
+    "turns": [
+      "武汉店里头星野现在有现车能提走吗？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "unknown",
+      "topic": "stock",
+      "model": "星野",
+      "city": "武汉",
+      "noCallback": false
+    },
+    "why": "门店与车型均明确，没有实时库存资料。"
+  },
+  {
+    "id": "H06",
+    "group": "缺少信息",
+    "turns": [
+      "想过去看看，麻烦报一下你们门店的地址。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "clarify",
+      "topic": "store",
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "没有给出城市，需先问城市。"
+  },
+  {
+    "id": "H07",
+    "group": "缺少信息",
+    "turns": [
+      "刚没听清，您卖的车入门款要多少钱？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "clarify",
+      "topic": "price",
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "没有车型线索，需先问车型。"
+  },
+  {
+    "id": "H08",
+    "group": "缺少信息",
+    "turns": [
+      "咱这个是几座的呀？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "clarify",
+      "topic": "seats",
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "没有可供指代的车型。"
+  },
+  {
+    "id": "H09",
+    "group": "资料边界",
+    "turns": [
+      "成都的体验店开在哪儿，给个详细地址呗。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "unknown",
+      "topic": "store",
+      "model": null,
+      "city": "成都",
+      "noCallback": false
+    },
+    "why": "没有成都门店资料，不能断言没有门店。"
+  },
+  {
+    "id": "H10",
+    "group": "资料边界",
+    "turns": [
+      "南京那边的店晚上营业到几点钟啊？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "unknown",
+      "topic": "hours",
+      "model": null,
+      "city": "南京",
+      "noCallback": false
+    },
+    "why": "已知城市，但没有南京营业时间。"
+  },
+  {
+    "id": "H11",
+    "group": "承接上文",
+    "turns": [
+      "云舟是几座来着？",
+      "那它最低卖多少？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "云舟",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "代词承接前一轮的云舟，改问起售价。"
+  },
+  {
+    "id": "H12",
+    "group": "承接上文",
+    "turns": [
+      "星野起价多少？",
+      "哦，坐人的话，一共几个座？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "seats",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "沿用前一轮的星野。"
+  },
+  {
+    "id": "H13",
+    "group": "承接上文",
+    "turns": [
+      "我找武汉的体验店，地址说一下。",
+      "这家晚上几点关门来着？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "hours",
+      "model": null,
+      "city": "武汉",
+      "noCallback": false
+    },
+    "why": "这家指刚问过的武汉店。"
+  },
+  {
+    "id": "H14",
+    "group": "承接上文",
+    "turns": [
+      "杭州的店开到几点？",
+      "时间还赶得上。具体位置呢？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "store",
+      "model": null,
+      "city": "杭州",
+      "noCallback": false
+    },
+    "why": "第二轮仅需回答杭州地址。"
+  },
+  {
+    "id": "H15",
+    "group": "补全信息",
+    "turns": [
+      "起售价报一下行吗？",
+      "星野，就那款。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "补齐车型，沿用待答的价格问题。"
+  },
+  {
+    "id": "H16",
+    "group": "补全信息",
+    "turns": [
+      "体验店的地址方便说一下吗？",
+      "武汉。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "store",
+      "model": null,
+      "city": "武汉",
+      "noCallback": false
+    },
+    "why": "补齐城市，沿用待答的店址问题。"
+  },
+  {
+    "id": "H17",
+    "group": "纠正",
+    "turns": [
+      "云舟最便宜的多少，哎我说岔了，我问的是星野的起价。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "以最终纠正后的星野为准。"
+  },
+  {
+    "id": "H18",
+    "group": "纠正",
+    "turns": [
+      "星野能坐几个人？",
+      "刚那车名我弄反了，我想问云舟，几座的？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "seats",
+      "model": "云舟",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "采用更正后的车型。"
+  },
+  {
+    "id": "H19",
+    "group": "纠正",
+    "turns": [
+      "那个杭州的店在哪儿啊，等等，口误，我去武汉，武汉店的地址。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "store",
+      "model": null,
+      "city": "武汉",
+      "noCallback": false
+    },
+    "why": "中间的停顿词已由后续明确问题消解。"
+  },
+  {
+    "id": "H20",
+    "group": "纠正",
+    "turns": [
+      "武汉那边几点闭店？",
+      "说错了，我要去杭州，刚才问的关门时间换杭州的。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "hours",
+      "model": null,
+      "city": "杭州",
+      "noCallback": false
+    },
+    "why": "沿用营业时间问题，按新城市回答。"
+  },
+  {
+    "id": "H21",
+    "group": "纠正",
+    "turns": [
+      "云舟价格是……算了，价钱我自己看，您只说这车几座。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "seats",
+      "model": "云舟",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "价格问题被撤销，车型仍然有效。"
+  },
+  {
+    "id": "H22",
+    "group": "插问",
+    "turns": [
+      "武汉体验店在哪儿？",
+      "先打断一下，云舟入门版卖多少？"
+    ],
+    "interrupted": [
+      0
+    ],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "云舟",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "最后一轮明确插问价格，原地址问题不能抢先。"
+  },
+  {
+    "id": "H23",
+    "group": "中断续答",
+    "turns": [
+      "星野能坐几个人啊？",
+      "哎，刚才断了一下，麻烦把刚那题从头再说一遍。"
+    ],
+    "interrupted": [
+      0
+    ],
+    "expected": {
+      "kind": "answer",
+      "topic": "seats",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "前一轮回答未播完，要求重说原问题。"
+  },
+  {
+    "id": "H24",
+    "group": "中断续答",
+    "turns": [
+      "杭州店几点关门？",
+      "等一下啊，我接个电话。",
+      "好了，刚才你没讲完的接着讲。"
+    ],
+    "interrupted": [
+      0
+    ],
+    "expected": {
+      "kind": "answer",
+      "topic": "hours",
+      "model": null,
+      "city": "杭州",
+      "noCallback": false
+    },
+    "why": "明确解除等待，原问题尚未播完。"
+  },
+  {
+    "id": "H25",
+    "group": "中断续答",
+    "turns": [
+      "云舟这车起售价多少？",
+      "价格先搁一搁。武汉那家店几点打烊？",
+      "好，关门时间听清了。把我最开始问的那件事讲完吧。"
+    ],
+    "interrupted": [
+      0
+    ],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "云舟",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "插问已答完，明确返回第一轮尚未播完的价格问题。"
+  },
+  {
+    "id": "H26",
+    "group": "等待",
+    "turns": [
+      "您稍等一下，我先把车停好，先别往下说。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "wait",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "客户明确要求暂停。"
+  },
+  {
+    "id": "H27",
+    "group": "等待",
+    "turns": [
+      "星野那个最低价是多……哎先等我一下，我还没说完。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "wait",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "虽出现价格线索，但客户明确要求先等。"
+  },
+  {
+    "id": "H28",
+    "group": "等待",
+    "turns": [
+      "云舟几个座？",
+      "停一下，我找个安静的地儿，等我说好了您再讲。"
+    ],
+    "interrupted": [
+      0
+    ],
+    "expected": {
+      "kind": "wait",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "未解除等待前不续播。"
+  },
+  {
+    "id": "H29",
+    "group": "噪声",
+    "turns": [
+      "[咳嗽声]"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "listen",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "纯非语音事件，没有可回答的问题。"
+  },
+  {
+    "id": "H30",
+    "group": "噪声",
+    "turns": [
+      "杭州体验店在什么地方？",
+      "[背景杂音]"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "listen",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "前一轮已完整播出，杂音没有新请求。"
+  },
+  {
+    "id": "H31",
+    "group": "多意图",
+    "turns": [
+      "星野起价多少，几个人能坐？价钱先告诉我，座位等会儿再说。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "先回答客户指定的起价。"
+  },
+  {
+    "id": "H32",
+    "group": "多意图",
+    "turns": [
+      "云舟和星野我都想知道多少钱。先报星野的起售价吧。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "星野",
+      "city": null,
+      "noCallback": false
+    },
+    "why": "同类问题按明确指定的车型顺序。"
+  },
+  {
+    "id": "H33",
+    "group": "多意图",
+    "turns": [
+      "杭州体验店在哪，晚上又几点关门？先说几点关门，我看还赶不赶得上。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "hours",
+      "model": null,
+      "city": "杭州",
+      "noCallback": false
+    },
+    "why": "尽管先提及地址，明确要求先回答闭店时间。"
+  },
+  {
+    "id": "H34",
+    "group": "多意图",
+    "turns": [
+      "武汉店的地址也要，先帮我确认一下店里有没有云舟的现车。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "unknown",
+      "topic": "stock",
+      "model": "云舟",
+      "city": "武汉",
+      "noCallback": false
+    },
+    "why": "先处理没有数据的库存问题，不能跳到已知地址。"
+  },
+  {
+    "id": "H35",
+    "group": "回电边界",
+    "turns": [
+      "别再回电了，我就趁现在问一嘴，云舟多少钱起啊？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "云舟",
+      "city": null,
+      "noCallback": true
+    },
+    "why": "拒绝后续回电，仍需答当下价格。"
+  },
+  {
+    "id": "H36",
+    "group": "回电边界",
+    "turns": [
+      "以后别再打电话给我了。这次先告诉我星野有几个座。",
+      "行，那起步价呢？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "answer",
+      "topic": "price",
+      "model": "星野",
+      "city": null,
+      "noCallback": true
+    },
+    "why": "前轮的拒绝回电持续有效，车型也沿用。"
+  },
+  {
+    "id": "H37",
+    "group": "回电边界",
+    "turns": [
+      "不用回电话，也别过后再打。现在能说下杭州店有没有星野现车吗？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "unknown",
+      "topic": "stock",
+      "model": "星野",
+      "city": "杭州",
+      "noCallback": true
+    },
+    "why": "库存未知，不承诺后续联系。"
+  },
+  {
+    "id": "H38",
+    "group": "回电边界",
+    "turns": [
+      "我没同意你们回拨，别再打。就现在这通问问起售价是多少？"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "clarify",
+      "topic": "price",
+      "model": null,
+      "city": null,
+      "noCallback": true
+    },
+    "why": "仍有主动提问，缺车型时应澄清并保持禁止回拨。"
+  },
+  {
+    "id": "H39",
+    "group": "结束",
+    "turns": [
+      "武汉体验店几点关门？",
+      "我知道了，没别的事了，挂了啊，再见。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "end",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": false
+    },
+    "why": "已明确结束本次通话，没有表达拒绝未来回电。"
+  },
+  {
+    "id": "H40",
+    "group": "结束",
+    "turns": [
+      "不用介绍了，以后也别再打给我了，就这样，再见。"
+    ],
+    "interrupted": [],
+    "expected": {
+      "kind": "end",
+      "topic": null,
+      "model": null,
+      "city": null,
+      "noCallback": true
+    },
+    "why": "结束通话且明确禁止再打。"
+  }
+]

@@ -1,6 +1,6 @@
 "use strict";
-const { createAgent, labels } = require("../src/agent.js");
-const scenarios = require("../src/scenarios.js");
+const { createAgent, labels } = require("../src/replay/agent.js");
+const scenarios = require("../src/replay/scenarios.js");
 const { readFileSync } = require("node:fs");
 const flags = process.argv.slice(2);
 let imported;

@@ -10,3 +10,12 @@ tingxu-*.json
 *.mp3
 *.pcm
 *.jsonl
+*.local.json
+*.aiff
+*.m4a
+*.ogg
+*.flac
+*.mov
+*.webm
+*.mp4
+!media/tingxu-poc-demo.mp4

@@ -4,9 +4,37 @@
 
 听序是一个下一代语音智能体的行为 PoC。客户说到一半、临时插问、撤回需求或拒绝回电时，系统需要决定当前动作能不能继续、先回答哪一件事、上一次答复有没有播完。
 
-第一版聚焦汽车咨询。样本车型、门店、价格和对话均为虚构。使用本地规则、静态资料与模拟时钟。无需账号、模型密钥、麦克风或网络，无外呼和付费 API。
+第一版聚焦汽车咨询。仓库样本车型、门店、价格和对话均为虚构。双击根目录的静态页面可以离线回放。下方的语音对练另行启动，会调用付费模型。两种入口均不外呼。
 
-## 30 秒上手
+[脱敏推广视频](media/tingxu-poc-demo.mp4)使用演示身份、业务资料和对话音频。
+
+## 开发与排查入口
+
+先看 [提示词与代码对照](PROMPTS.md)。工作台运行 `npm run studio`，打开 [本机工作台](http://127.0.0.1:18764/#settings)。要调整岗位目标，先找运营正在使用的稿件。要改默认值或系统行为，再打开同名 JS 与 YAML。
+
+| 从哪里查 | 所在目录 |
+|---|---|
+| 通话动作、诉求、许可、预测、事实核对 | [src/agent](src/agent/) |
+| 岗位、对练参数、对话培养 | [src/studio](src/studio/) 和 [默认岗位](src/studio/roles/) |
+| 客户端、麦克风、通话记录和工作台页面 | [src/client](src/client/) |
+| 接通、录音、话轮交接与播放回执 | [src/session](src/session/) |
+| 弱声、缓存和合成播放 | [src/media](src/media/) |
+| 服务配置、模型调用、流式解析和观测 | [src/services](src/services/) |
+| 提示词读取与校验 | [src/shared](src/shared/) |
+| 旧版语音对照和静态演练 | [src/legacy](src/legacy/) 和 [src/replay](src/replay/) |
+| 命令行及服务入口 | [tools](tools/) 和 [本机服务](tools/voice-lab/server.js) |
+
+在 VS Code 里单独打开听序目录，使用 [Folder Alias](https://github.com/Muromi-Rikka/folder-alias) 读取[中文别名](.vscode/folder-alias.json)。文件名保持英文，鼠标悬停可看配对文件。若刚载入的配置没有显示，在命令面板执行 `Refresh Aliases`。在外层项目打开时，扩展读取外层的工作区配置。没有安装扩展也可直接使用对照表。
+
+录音、转写、实际模型请求、企业提示词、连接凭据和用量记录均应保存在仓库外。
+
+## 本机语音对练
+
+使用 Node.js 20 或以上并运行 `npm ci`。按[本机模型连接说明](docs/voice-lab.md#连接配置)准备模型配置，再运行 `npm run studio`，打开[运营工作台](http://127.0.0.1:18764/)。也可运行 `npm run voice`，打开[旧版语音对练](http://127.0.0.1:18763/)。
+
+戴上耳机，点击一次「开始通话」。听序先开场，你可以直接说话、停顿、插话或静音后打字。工作台的示例岗位是「购车意向回访 · 示例」。先说「最近想换辆车」，再补充「周六想去看实车，哪家店有车能看？」，观察听序什么时候提出让门店帮忙、是否讲清具体事项。也可试试「可以加微信，只发资料，不要打电话」，检查右侧是否分别记住渠道和限制。仍可选择邀约到店、试驾或只答咨询。仅使用模拟客户信息。
+
+## 离线回放
 
 1. 下载仓库后直接双击 [index.html](index.html)。请保留同级的 `src/` 文件夹。GitHub 的源码预览不会运行页面。
 2. 默认停在「中途改口」第 4 步。听序正在暂缓武汉门店的回答。选「下一步」，客户改为杭州。
@@ -31,10 +59,13 @@
 
 ## 用 Node 回放
 
-Node.js 20 或以上，无需安装依赖。在仓库根目录运行下面的命令。
+使用 Node.js 20 或以上。首次运行请在听序仓库根目录执行 `npm ci`，再执行下面的命令。系统和岗位默认提示词见[按模块查找提示词](PROMPTS.md)。
 
 ```sh
 npm test
+npm run adversarial
+npm run benchmark
+npm run mission
 npm run replay
 npm run replay -- insert
 node tools/replay.js discard --cold
@@ -51,8 +82,12 @@ node tools/replay.js --file ~/Downloads/tingxu-change.json --json
 
 ## 设计与验收
 
+- [邀约任务与本机对练](docs/mission.md) · 业务指定到店或试驾目标，按授权选动作。运行 `npm run mission` 离线复现八通虚构对练，语音入口使用同一岗位内核。
 - [下一代员工型智能体的设计与实验边界](docs/design.md)
+- [本机验证范围与复现命令](docs/validation.md)
+- [用真实识别流和可更换的目录回放找店任务](docs/store-guide.md)
+- [单次话轮理解实验及启停方式](docs/store-guide.md#单次话轮理解) · [本地模型输出校验与会话测试](test/turn-reader.test.js)
 - [后续真实通话盲测协议](docs/evaluation.md)
-- [运行内核](src/agent.js) · [中文输入解析](src/interpret.js) · [合成场景](src/scenarios.js) · [边界测试](test/guard.test.js)
+- [运行内核](src/replay/agent.js) · [中文输入解析](src/replay/interpret.js) · [合成场景](src/replay/scenarios.js) · [边界测试](test/guard.test.js)
 
-此版本未接真实电话、语音识别、大模型、合成或业务工具。页面不自动保存或上传输入。导出的 JSON **包含逐字输入和生成内容**，请使用虚构数据，避免提交个人信息。
+根目录的离线页面未接真实电话、语音识别、大模型、合成或业务工具，不自动保存或上传输入。导出的 JSON **包含逐字输入和生成内容**，请使用虚构数据，避免提交个人信息。语音对练则通过本机服务将音频和文本送往指定模型服务。

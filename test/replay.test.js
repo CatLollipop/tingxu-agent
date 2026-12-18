@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createAgent } = require("../src/agent.js");
-const scenes = require("../src/scenarios.js");
+const { createAgent } = require("../src/replay/agent.js");
+const scenes = require("../src/replay/scenarios.js");
 
 const expected = {
   change: ["杭州湖畔体验店在晴川路 8 号。"],

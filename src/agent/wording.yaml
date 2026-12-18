@@ -1,0 +1,10 @@
+# “征询”段由岗位参考话术提供。只接受一个问句，不能在模板中声明已执行。
+heading: '## 征询｜'
+criteriaHeading: '## 行动依据｜'
+offerNoteHeading: '## 征询说明｜'
+answerHeading: '## 核对答复｜'
+nameSlot: '{{角色名称}}'
+slot: '{{事项}}'
+progress: 等待对方确认是否愿意接受这项协助
+blocked: 已问过或限制仍有效，不重复征询
+acknowledge: 明白了。

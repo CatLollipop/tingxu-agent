@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createAgent } = require("../src/agent.js");
+const { createAgent } = require("../src/replay/agent.js");
 
 // 明确指定回执所属的播放编号，避免回放时误把旧回执套给最新回复。
 function fixture(options) {

@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
-const { interpret } = require("../src/interpret.js");
+const { interpret } = require("../src/replay/interpret.js");
 
 function check(text, expected) {
   assert.deepEqual(interpret(text), {
@@ -63,7 +63,7 @@ test("拒绝回电独立于客户主动提问，不把否认授权扩大成告�
 
 test("浏览器经典脚本和 Node 返回一致，重复调用不受上次正则匹配位置影响", () => {
   const context = {};
-  vm.runInNewContext(readFileSync(require.resolve("../src/interpret.js"), "utf8"), context);
+  vm.runInNewContext(readFileSync(require.resolve("../src/replay/interpret.js"), "utf8"), context);
   for (const text of ["武汉有现车吗", "杭州星野座位有几个", "武汉有现车吗"]) {
     const result = context.TingxuInterpret.interpret(text);
     assert.deepEqual(JSON.parse(JSON.stringify(result)), interpret(text));

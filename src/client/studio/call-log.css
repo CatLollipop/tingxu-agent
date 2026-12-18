@@ -1,0 +1,65 @@
+/* 使用原生折叠，调用详情可直接键盘切换、选择和复制。 */
+#inspect {font-variant-numeric:tabular-nums; color:var(--ink)}
+#inspect #logMeta {padding:9px 24px; font-size:13px; color:var(--muted); border-bottom:1px solid var(--line)}
+#callPromptVersion:not([hidden]) {display:block; margin-top:3px; font-size:12px}
+#inspect #expand {color:var(--green); font-size:13px; white-space:nowrap; height:32px}
+#inspect #logList {padding:16px 22px 28px; background:#f6f8f8; font-size:14px; overscroll-behavior:contain}
+#inspect #logFoot {padding:13px 22px; line-height:1.6; font-size:12px; color:var(--muted); text-align:left}
+#inspect .log-manual {width:100%; height:70px; display:block; resize:vertical}
+#inspect .log-empty {display:grid; align-content:center; justify-items:center; gap:8px; text-align:center; min-height:90%; padding:16px; color:var(--muted)}
+#inspect .log-empty strong {font-size:17px; font-weight:600; color:var(--ink)}
+#inspect .log-entry {min-width:0; background:white; border:1px solid var(--line); border-radius:12px}
+.log-entry + .log-entry {margin-top:10px}
+#inspect summary {cursor:pointer; list-style:none}
+#inspect summary::-webkit-details-marker {display:none}
+#inspect .log-head {display:grid; grid-template-columns:auto auto minmax(0,1fr) auto auto 11px; gap:6px 12px; align-items:center; color:var(--muted); font-size:13px; padding:14px 18px; border-radius:inherit}
+#inspect .log-head:hover {background:#f8fbfa}
+#inspect .log-head::after, #inspect .log-section > summary::before {content:""; width:6px; height:6px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); justify-self:center}
+#inspect .log-head::after {grid-column:6; grid-row:1/3}
+#inspect [open] > .log-head::after, #inspect .log-section[open] > summary::before {transform:translateY(-2px) rotate(45deg)}
+.log-id {font-weight:600; font-family:ui-monospace,Menlo,monospace}
+.log-kind {color:var(--ink); font-weight:600}
+.log-time {font-size:12px}
+.log-line {grid-column:1/6; font-size:15px; color:var(--ink); line-height:1.6; text-overflow:ellipsis; white-space:nowrap; overflow:hidden}
+.log-entry[open] .log-line {white-space:pre-wrap; overflow-wrap:anywhere}
+.log-state {padding:2px 8px; background:#f0f3f3; font-size:12px; border-radius:6px}
+.log-entry[data-phase="done"] .log-state {background:var(--tint); color:var(--green)}
+.log-entry[data-phase="error"] .log-state {background:#fff0eb; color:#a83c24}
+.log-entry[data-phase="start"] .log-state {background:#fff5df; color:#84511c}
+.log-box {padding:0 18px 12px; overflow-wrap:anywhere}
+.log-purpose {margin:0 0 6px; color:var(--ink); line-height:1.6; font-size:13px}
+.log-usage {color:var(--muted); font-size:12px; margin-bottom:3px}
+.log-tabs {border-bottom:1px solid var(--line); display:flex; align-items:center; gap:20px}
+#inspect .log-tabs button {height:40px; font-size:13px; font-weight:500; padding:0; border-width:0 0 2px; border-radius:0; color:var(--muted); border-color:transparent; background:transparent; white-space:nowrap}
+#inspect .log-tabs button[aria-pressed="true"] {border-color:var(--green); font-weight:600; color:var(--green)}
+#inspect .log-tabs button:hover {color:var(--green)}
+#inspect .log-tabs .log-copy {margin-left:auto; font-size:12px; color:var(--green)}
+.log-path {font:12px/1.6 ui-monospace,Menlo,Consolas,monospace; color:var(--muted); padding:12px 0; white-space:pre-wrap}
+.log-section {border-top:1px solid var(--line)}
+.log-section > summary {display:flex; align-items:center; gap:11px; min-height:40px; font-weight:600; font-size:13px}
+.log-section > summary:hover {color:var(--green)}
+.log-explain {padding:9px 12px; border-radius:7px; background:var(--tint); margin:10px 0 12px; color:var(--green); font-size:13px}
+.log-text, .log-raw {display:block; margin:0 0 10px; font:inherit; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; background:#f5f8f7; border-radius:8px; padding:12px}
+.log-raw {margin-top:10px; font:13px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.log-fields {margin-bottom:10px}
+.log-pair {display:grid; grid-template-columns:minmax(100px,20%) minmax(0,1fr); gap:12px; padding:8px 12px; line-height:1.65; align-items:start; white-space:pre-wrap; font-size:13px}
+.log-pair:nth-child(odd) {background:#f6f8f8; border-radius:6px}
+.log-label {color:var(--muted)}
+.log-value {min-width:0; font-family:inherit}
+.log-value .log-fields {margin:0}
+.log-value .log-pair {background:transparent; padding:0; grid-template-columns:66px minmax(0,1fr)}
+.log-turn {display:grid; grid-template-columns:minmax(38px,12%) minmax(0,1fr); gap:8px}
+.log-turn + .log-turn, .log-value .log-pair + .log-pair {margin-top:6px}
+.log-turn strong {font-weight:550; color:var(--green)}
+@media (max-width:540px) {
+  #inspect #logMeta, #inspect #logFoot {padding:8px 12px}
+  #inspect #logList {padding:10px 8px 16px}
+  #inspect .log-head {gap:5px 7px; font-size:12px; padding:12px 10px}
+  .log-state {padding:1px 4px}
+  .log-box {padding:0 10px 8px}
+  .log-tabs {gap:12px}
+  #inspect .log-tabs button {font-size:12px}
+  .log-pair {grid-template-columns:minmax(0,1fr); gap:3px; padding:7px 8px}
+  .log-turn {grid-template-columns:48px minmax(0,1fr)}
+  .log-line {font-size:14px}
+}

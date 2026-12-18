@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>听序 · 智能体工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/call-log.css">
+  <link rel="stylesheet" href="/score.css">
+  <link rel="stylesheet" href="/advanced-prompts.css">
+  <link rel="stylesheet" href="/turn-correction.css">
+  <link rel="stylesheet" href="/revise-reply.css">
+  <link rel="stylesheet" href="/react-bits.css">
+  <link rel="stylesheet" href="/studio-appearance.css">
+  <link rel="stylesheet" href="/studio-dialogs.css">
+  <link rel="stylesheet" href="/reference-guide.css">
+  <script defer src="/vad.js"></script>
+  <script defer src="/call-log.js"></script>
+  <script defer src="/reply-reason.js"></script>
+  <script defer src="/score.js"></script>
+  <script defer src="/reference-edit.js"></script>
+  <script defer src="/reference-guide.js"></script>
+  <script defer src="/studio.js"></script>
+  <script defer src="/advanced-prompts.js"></script>
+  <script defer src="/turn-correction.js"></script>
+  <script defer src="/revise-reply.js"></script>
+  <script defer src="/react-bits.js"></script>
+  <script defer src="/client.js"></script>
+</head>
+<body data-call="off" data-state="idle">
+<svg aria-hidden="true" class="defs">
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M12 20h9M3 20l4-.8 13-13a2.6 2.6 0 0 0-3.6-3.6L3.6 15.4zM14 5l4 4"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M18 16H9l-6 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7a3 3 0 0 1-3 3Z"/><path d="M8 10h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L20 6"/></symbol>
+  <symbol id="clock-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 2.1 7M12 7.5V12l3 2"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 2.1 7"/></symbol>
+  <symbol id="save-icon" viewBox="0 0 24 24"><path d="M5 3h12l4 4v12q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM8 3v6h8V3M7 21v-7h10v7"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3H3.8A1.8 1.8 0 0 0 2 5c.9 8.9 8 16 17 17a1.8 1.8 0 0 0 2-1.8v-3.5a2 2 0 0 0-1.5-2l-3.8-1a2 2 0 0 0-1.9.5l-1.7 1.7a16.7 16.7 0 0 1-4.9-5l1.7-1.7a2 2 0 0 0 .5-1.9l-1-3A2 2 0 0 0 6.5 3Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="sendto" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5c0 6 4 9 8.5 11 4.5-2 8.5-5 8.5-11V6zM8.5 12l2.5 2.5 5-5"/></symbol>
+  <symbol id="face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10h.1m6.8 0h.1m-7.5 4q4 5 8 0"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="mic-icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M8 17c0-4-3-4-3-9a7 7 0 0 1 14 0c0 5-3 5-3 9ZM9 21h6"/></symbol>
+</svg>
+<header><div class="top row">
+  <div class="brand"><i aria-hidden="true"><svg><use href="#wave"/></svg></i><span class="brand-word" data-react-bits-word="听序">听序</span></div>
+  <div class="divider"></div>
+  <h1><select id="scenarioPick" aria-label="切换岗位" disabled><option>读取岗位…</option></select></h1><span class="local-tag">本机草稿</span>
+  <div class="spacer"></div>
+  <span id="saveState" role="status">读取草稿…</span>
+  <button id="versions" class="plain"><svg><use href="#clock-icon"/></svg>历史版本</button>
+  <button id="save" class="primary"><svg><use href="#save-icon"/></svg>保存草稿</button>
+</div></header>
+<main class="workspace">
+  <section id="editor" class="panel editor" aria-label="智能体培养">
+    <div class="panelbar row">
+      <div id="editTabs" class="tabs">
+        <button data-page="settings" aria-pressed="true"><svg aria-hidden="true"><use href="#person"/></svg>岗位设定</button>
+        <button data-page="catalog" aria-pressed="false"><svg aria-hidden="true"><use href="#book"/></svg>业务资料</button>
+        <button data-page="scripts" aria-pressed="false"><svg aria-hidden="true"><use href="#edit"/></svg>话术与决策</button>
+        <button data-page="behavior" aria-pressed="false"><svg aria-hidden="true"><use href="#phone"/></svg>通话控制</button>
+        <button data-page="coaching" aria-pressed="false"><svg aria-hidden="true"><use href="#chat"/></svg>对话培养</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="plain subtle" id="undo" title="撤销修改"><svg><use href="#reset-icon"/></svg>撤销修改</button>
+    </div>
+    <div class="usage-entry row">
+      <div class="usage-icon" aria-hidden="true"><svg><use href="#bulb"/></svg></div>
+      <div><strong>从岗位目标开始配置</strong><span>按步骤填写业务资料、话术和行动条件</span></div>
+      <div class="spacer"></div>
+      <button id="openUsage" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg>配置图解</button>
+      <button id="openAdvancedPrompts" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#shield"/></svg>高级提示词</button>
+    </div>
+    <nav id="setupSteps" class="setup-steps" aria-label="自定义岗位配置步骤" hidden>
+      <button type="button" data-guide-page="settings" data-guide-focus="input-name">1. 身份和目标</button>
+      <button type="button" data-guide-page="catalog" data-guide-doc="knowledge">2. 业务资料（选填）</button>
+      <button type="button" data-guide-page="scripts" data-guide-focus="referenceGuide">3. 征询卡片</button>
+      <button type="button" id="setupTest">4. 开始打字对练</button>
+    </nav>
+    <div id="settings" class="scroll">
+      <div id="fields"></div>
+    </div>
+    <div id="catalog" class="doc" hidden></div>
+    <div id="scripts" class="doc" hidden></div>
+    <div id="behavior" class="scroll" hidden>
+      <p class="control-note"><strong>程序直接执行</strong>　打断保护、等待秒数和时长上限由程序控制。提醒和告别由程序选择并播报，播完的话可能随通话记录发给模型。</p>
+      <section>
+        <h2><svg><use href="#shield"/></svg>说话保护</h2>
+        <label class="setting">开场白不允许打断<input type="checkbox" role="switch" id="protectOpening"></label>
+        <label class="setting">结束语不允许打断<input type="checkbox" role="switch" id="protectClosing"></label>
+        <p class="note-text">开启后，客户插话时智能体仍会说完该段。手动结束通话始终有效。</p>
+        <div id="normalEnd"></div>
+        <p class="note-text">用上方填写的结束语告别。系统确定本通结束后才会播出。</p>
+      </section>
+      <section>
+        <h2><svg><use href="#mic-icon"/></svg>客户没有回应时</h2>
+        <label class="setting">每次等待<span><input type="number" id="silenceSec" min="2" max="60" required> 秒</span></label>
+        <label class="setting">提醒次数<select id="reminderCount">
+          <option value="0">不提醒</option><option value="1">1 次</option>
+          <option value="2">2 次</option><option value="3">3 次</option>
+        </select></label>
+        <p class="note-text" id="silencePlan" aria-live="polite"></p>
+        <div id="reminders"></div>
+      </section>
+      <section>
+        <h2><svg><use href="#clock-icon"/></svg>等待与通话时长</h2>
+        <label class="setting">客户请稍等时，等待<span><input type="number" id="waitSec" min="3" max="180" required> 秒</span></label>
+        <label class="setting">单通时长上限<span><input type="number" id="maxSec" min="30" max="1800" required> 秒</span></label>
+        <p class="note-text">到达时长上限会强制断开，即使还在等待或未说完结束语。</p>
+      </section>
+    </div>
+    <div id="coaching" hidden>
+      <div class="scroll" id="messages" role="log">
+        <div class="coach-mark"><svg><use href="#wave"/></svg></div>
+        <h2>你希望我下次怎么做？</h2>
+        <p>说说你想调整的地方。我会对照当前岗位设定，每次拟一处修改，等你确认。</p>
+        <div id="lessons"></div>
+      </div>
+      <form id="coachForm">
+        <textarea maxlength="360" id="instruction" aria-label="指导智能体" rows="3" placeholder="直接告诉智能体怎么改，也可以示范一句话…" required></textarea>
+        <div class="row"><small>发送岗位设定和这条指导，按量计费</small><div class="spacer"></div>
+        <button class="primary" id="teach" type="submit">生成建议<svg><use href="#arrow"/></svg></button></div>
+      </form>
+    </div>
+    <div id="editHint" class="foot row"><svg><use href="#bulb"/></svg><span>试改左侧内容，下一通对练会用上当前草稿。</span></div>
+  </section>
+  <section class="panel tester" aria-label="实时对练">
+    <div class="panelbar row">
+      <h2><svg aria-hidden="true"><use href="#wave"/></svg><span data-react-bits-heading="实时对练">实时对练</span></h2>
+      <span id="status" role="status">正在连接</span>
+      <div class="spacer"></div>
+      <button class="logs" id="trace"><svg><use href="#code"/></svg>实际模型请求<span id="count">0</span></button>
+      <button id="reset" class="square" aria-label="清空本通对练" title="清空本通对练"><svg><use href="#reset-icon"/></svg></button>
+    </div>
+    <div class="score-options">
+      <div class="row">
+        <label class="setting"><input type="checkbox" id="scoring" role="switch" checked aria-describedby="scoreCost">逐轮评分</label>
+        <label class="setting" title="分别核对客户需求、限制和许可。关闭时沿用服务端配置。"><input type="checkbox" id="ledger" role="switch" aria-describedby="ledgerNote">分项决策</label>
+        <button class="plain" id="editCriteria" disabled>验收标准</button>
+        <div class="spacer"></div>
+        <button id="openScores" class="plain" aria-haspopup="dialog" hidden>本通评分</button>
+      </div>
+      <p id="scoreCost">开关仅本页有效。每个完整轮次最多增加 2 次后台模型调用，按量计费。</p>
+      <p id="ledgerNote">分项决策关闭时沿用服务端设置。</p>
+    </div>
+    <div class="conversation">
+      <div id="history" role="log" aria-label="对练记录" tabindex="0"></div>
+      <div class="welcome">
+        <div class="sound-plate" aria-hidden="true">
+          <span class="sound-effects" data-react-bits-signal></span>
+          <svg viewBox="0 0 540 146" id="sound">
+            <defs><linearGradient id="signal-gradient"><stop stop-color="#66d6ff" stop-opacity=".08"/><stop offset=".21" stop-color="#6c8aff"/><stop offset=".51" stop-color="#c5fbff"/><stop offset=".8" stop-color="#70f5ea"/><stop offset="1" stop-color="#78ddff" stop-opacity=".08"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h2 id="welcomeTitle">你来当客户，智能体先开口</h2>
+        <p>可以直接说话，也可以打字回应。</p>
+        <div class="row start-zone">
+          <button class="primary" id="startVoice"><svg><use href="#phone"/></svg>开始语音对练</button>
+          <button id="startText"><svg><use href="#chat"/></svg>打字对练</button>
+        </div>
+        <div id="scenes"></div>
+      </div>
+    </div>
+    <div class="composer">
+      <div id="notice" role="alert"></div>
+      <div class="capture">
+        <div class="input-level"><svg><use href="#mic-icon"/></svg><meter id="meter" min="0" max="1" value="0" aria-label="输入音量"></meter></div>
+        <p id="liveText" aria-label="实时字幕"></p>
+      </div>
+      <div id="suggestions" role="group" aria-label="示例发言"></div>
+      <div class="row" id="inputRow">
+        <form id="form"><input id="message" aria-label="客户发言" maxlength="160" autocomplete="off"><button id="send" aria-label="发送文字"><svg><use href="#arrow"/></svg></button></form>
+        <button type="button" id="mute">静音</button>
+        <button type="button" id="mic"><svg><use href="#phone"/></svg><span id="micLabel">开始通话</span></button>
+      </div>
+    </div>
+    <details class="progress">
+      <summary class="row">本通进展<span id="summary"></span><div class="spacer"></div><svg><use href="#down"/></svg></summary>
+      <dl><dt>工作进度</dt><dd id="intent">尚未确认</dd><dt>本轮判断</dt><dd id="decision">等待交流</dd>
+      <dt>待办事项</dt><dd id="pending">暂无</dd><dt>本轮耗时</dt><dd id="timing">等待对话</dd>
+      <dt>当前服务</dt><dd id="providers">读取中</dd><dt>累计估算</dt><dd id="usage">读取中</dd></dl>
+    </details>
+    <div class="foot" id="privacy">仅模拟通话，不会外呼。模型按量计费，请使用虚构客户信息。</div>
+    <input type="hidden" id="mode" value="session">
+  </section>
+</main>
+<dialog id="promptGuide" aria-labelledby="promptGuideTitle">
+  <div class="dialogHead row"><h2 id="promptGuideTitle"><svg aria-hidden="true"><use href="#book"/></svg>这通电话怎么用提示词</h2><div class="spacer"></div>
+    <button data-close class="square" aria-label="关闭提示词图解"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="scroll guide-body">
+    <p class="guide-example"><strong>举个例子</strong>　客户说「我想知道大概多少钱，先不用给我打电话。」</p>
+    <section class="guide-details" aria-label="第一次配置">
+      <details open>
+        <summary><strong>第一次配置，按这三个步骤来</strong></summary>
+        <button class="primary" type="button" id="startBlankRole" disabled>从空白配置</button>
+        <p><strong>先告诉它要完成什么。</strong> 在岗位设定写身份、目标和不能做的事。一通电话先明确一个主要目标。</p>
+        <button class="plain" data-guide-page="settings" data-guide-focus="input-goal">填写工作目标</button>
+        <p><strong>再给它能用的资料。</strong> 在资料正文写可对外确认的事实。需要规定先答后问或何时核实时，写在应答要求里。</p>
+        <button class="plain" data-guide-page="catalog" data-guide-doc="knowledge">填写资料正文</button>
+        <button class="plain" data-guide-page="catalog" data-guide-doc="policy">填写应答要求</button>
+        <p><strong>最后决定哪些情况可以征询。</strong> 在征询卡片填写「怎么问」「什么时候问」和「同意后允许什么」。先试一句客户的话，再决定是否保存草稿。</p>
+        <button class="plain" data-guide-page="scripts" data-guide-focus="referenceGuide">打开话术向导</button>
+      </details>
+    </section>
+    <ol class="guide-flow" aria-label="一通电话里的处理顺序">
+      <li>
+        <span class="guide-icon"><svg aria-hidden="true"><use href="#phone"/></svg></span>
+        <div><h3>接通，先说开场白</h3><p>程序按你写好的开场白先打招呼。客户开口后，语音会转成文字，供后续判断。角色名称和开场内容也会作为身份背景，帮助模型记住自己怎么介绍过。</p><button class="plain" data-guide-page="settings" data-guide-focus="input-opening">去看开场白</button></div>
+      </li>
+      <li>
+        <span class="guide-icon"><svg aria-hidden="true"><use href="#target"/></svg></span>
+        <div><h3>判断接下来该做什么</h3><p>开启分项决策时，模型主要看工作目标、业务边界和决策规则，结合客户的话判断该答疑、该征询许可，还是该收口。比如记下拒绝电话，这一轮继续答价格。</p><button class="plain" data-guide-page="scripts">去看话术与决策</button></div>
+      </li>
+      <li>
+        <span class="guide-icon"><svg aria-hidden="true"><use href="#chat"/></svg></span>
+        <div><h3>组织一句能说给客户的话</h3><p>回复模型参考岗位设定、业务资料、应答要求和话术示范。它和业务判断可以同时准备。程序核对本轮最终答复后再播，向客户说清能给的价格信息。</p><button class="plain" data-guide-page="catalog">去看业务资料</button></div>
+      </li>
+      <li>
+        <span class="guide-icon"><svg aria-hidden="true"><use href="#check"/></svg></span>
+        <div><h3>说完以后，可做对练评分</h3><p>开启评分时，评审模型拿岗位内容和验收标准，核对这轮实际答复与播放情况。比如检查有没有继续推电话、有没有漏答问价。评分只供对练复核。</p><button class="plain" data-guide-page="settings" data-guide-focus="input-criteria">去看验收标准</button></div>
+      </li>
+    </ol>
+    <section class="guide-details" aria-label="其他内容的用途">
+      <details>
+        <summary><strong>等多久、让不让打断</strong><span>程序直接执行</span></summary>
+        <p>等待秒数、提醒次数、打断保护和挂断上限由程序执行，不作为话术提示词发送。设置好的提醒和告别会在对应时机直接播报，播完的话可能出现在之后的通话记录里。</p>
+        <button class="plain" data-guide-page="behavior">去看通话控制</button>
+      </details>
+      <details>
+        <summary><strong>提前准备、复听核对</strong><span>按需调用</span></summary>
+        <p>有些轮次会按岗位和通话进展提前准备候选回复。识别需要核对时，系统用客户发言和已有对话判断有没有误听。正式识别文字和最终核对仍决定实际播出什么。</p>
+      </details>
+      <details>
+        <summary><strong>模型怎么知道要做这些事</strong><span>系统内置提示词</span></summary>
+        <p>系统会给回复、决策、复核和评分分别附上工作说明。例如决策要摘出客户原话，评分要对照播放回执。对练后打开具体请求，在「本轮判断资料」里可展开这次使用的系统提示词。</p>
+      </details>
+      <details>
+        <summary><strong>对话培养</strong><span>单独调用</span></summary>
+        <p>点「生成建议」时，培养模型收到岗位设定和你写的指导，返回一条建议。应用到草稿后，下一通对练才会用到改动。</p>
+        <button class="plain" data-guide-page="coaching">去看对话培养</button>
+      </details>
+      <details>
+        <summary><strong>导入来源是做什么的</strong><span>只供人工对照</span></summary>
+        <p>来源快照是导入前的完整资料，方便确认出处或挑选示范。整份快照不会自动发给模型。当前业务资料中的正文，以及主动引用到示范区的内容，才会按各自用途使用。</p>
+      </details>
+    </section>
+  </div>
+  <div class="foot row guide-foot"><span>图解说明各模块的用途。逐条核对实际发出什么，请看本通请求。</span><div class="spacer"></div><button id="guideTrace" class="plain">看实际模型请求</button></div>
+</dialog>
+<dialog id="original" aria-labelledby="originalTitle">
+  <div class="dialogHead row"><h2 id="originalTitle">导入来源快照</h2><div class="spacer"></div><button data-close class="square" aria-label="关闭来源快照"><svg><use href="#close"/></svg></button></div>
+  <div id="sourceNote"></div><p id="originPurpose">这里供人工对照出处。当前对练使用编辑区的资料正文、应答要求和已引用的示范。</p>
+  <select id="chapter" aria-label="跳转来源章节"></select><div id="raw" class="scroll"></div>
+</dialog>
+<dialog id="advancedPrompts" aria-labelledby="advancedTitle">
+  <div class="dialogHead row">
+    <h2 id="advancedTitle"><svg aria-hidden="true"><use href="#shield"/></svg>高级提示词</h2>
+    <div class="spacer"></div>
+    <span id="advancedRole" class="advanced-role"></span>
+    <button id="closeAdvancedPrompts" class="square" type="button" aria-label="关闭高级提示词"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="scroll advanced-body">
+    <p class="advanced-intro">为当前岗位补充模型的工作说明。系统内置规则可查阅，岗位改动从下一通对练生效。</p>
+    <div class="advanced-meta row">
+      <div><strong id="advancedActive">正在读取岗位版本</strong><span id="advancedDraftState"></span></div>
+      <div class="spacer"></div>
+      <button class="plain" id="advancedReload" type="button" hidden>重新读取</button>
+    </div>
+    <div class="advanced-tabs" id="advancedModules" aria-label="模型模块"></div>
+    <section class="advanced-module" id="advancedModule" hidden aria-labelledby="advancedModuleTitle">
+      <div class="advanced-section-head">
+        <h3 id="advancedModuleTitle"></h3>
+        <p id="advancedModuleDescription"></p>
+        <p id="advancedModuleUsage"></p>
+      </div>
+      <details class="advanced-built-in">
+        <summary>查看系统内置规则</summary>
+        <p>以下是本模块的内置工作说明。下方的岗位补充会随该模块使用。</p>
+        <pre id="advancedBuiltIn"></pre>
+      </details>
+      <label for="advancedText">当前岗位的补充规则</label>
+      <textarea id="advancedText" rows="5" spellcheck="false" placeholder="例如：客户问自己的成交价时，先说明能确认什么，再按当前业务边界接话。"></textarea>
+      <div class="row advanced-edit-actions"><span id="advancedCount"></span><div class="spacer"></div><button type="button" id="advancedSave">保存岗位草稿</button></div>
+    </section>
+    <section class="advanced-compare" id="advancedCompare" hidden aria-labelledby="advancedCompareTitle">
+      <div class="advanced-section-head">
+        <h3 id="advancedCompareTitle">用同一段录音对照</h3>
+        <p id="advancedCompareHelp">选一段最多 24 秒的客户发言。先识别一次，再分别用生效版和草稿版回答。</p>
+      </div>
+      <div class="row advanced-audio-controls">
+        <label for="advancedAudio">客户录音</label>
+        <input id="advancedAudio" type="file" accept="audio/*">
+        <label id="advancedTrackLabel" for="advancedTrack" hidden>客户声道</label>
+        <select id="advancedTrack" hidden><option value="left">左声道</option><option value="right">右声道</option><option value="mix">混合声道</option></select>
+        <button id="advancedRun" type="button">试跑两版</button>
+      </div>
+      <audio id="advancedSourceAudio" controls preload="metadata" aria-label="客户原声" hidden></audio>
+      <label class="advanced-context" for="advancedPrevious">上一句实际播报给客户的话 <small>选填</small></label>
+      <textarea id="advancedPrevious" rows="2" maxlength="160" placeholder="留空时从岗位开场白接起。截取通话中间的录音时，请填截取前实际播放的那句话。"></textarea>
+      <div id="advancedResult" hidden></div>
+    </section>
+    <details class="advanced-history" id="advancedHistory" hidden>
+      <summary>历史启用版本</summary>
+      <div id="advancedHistoryList"></div>
+    </details>
+  </div>
+  <div class="foot row advanced-footer">
+    <p id="advancedNotice" role="status" aria-live="polite"></p>
+    <button class="primary" id="advancedActivate" type="button" disabled>确认启用</button>
+  </div>
+</dialog>
+<dialog id="advancedConfirm" aria-labelledby="advancedConfirmTitle" aria-describedby="advancedConfirmCopy">
+  <h2 id="advancedConfirmTitle"></h2>
+  <p id="advancedConfirmCopy"></p>
+  <div class="row"><div class="spacer"></div><button id="advancedCancel" type="button">取消</button><button id="advancedConfirmAction" type="button" class="primary">确认</button></div>
+</dialog>
+<dialog id="versionsPanel" aria-labelledby="verTitle">
+  <div class="dialogHead row"><h2 id="verTitle">本机草稿历史</h2><div class="spacer"></div><button data-close class="square" aria-label="关闭版本记录"><svg><use href="#close"/></svg></button></div>
+  <div class="scroll" id="revisions"></div>
+</dialog>
+<dialog id="scores" aria-labelledby="scoreTitle">
+  <div class="dialogHead row"><h2 id="scoreTitle"><svg><use href="#target"/></svg>本通评分</h2><div class="spacer"></div>
+    <button data-close class="square" aria-label="关闭评分"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="scroll" id="scoreScroll">
+    <div id="scoreMetrics" aria-live="polite"></div>
+    <details id="scoreGuide">
+      <summary>评分口径与本通验收标准</summary>
+      <p>先根据岗位和截至本轮的客户发言判断可接受的动作，再核对回复和播放回执。没提供客户背景不扣分。</p>
+      <p>符合轮次只占已判定的轮次，待评和待复核另列。分项通过率只计算适用项，证据不足不算分，触碰红线整轮不通过。</p>
+      <p>机会按已判断的轮次统计。有效征询指适宜征询时实际询问且整轮通过。允许其他合理接法时，没问也可以通过。误邀指不宜征询时仍发起邀约。</p>
+      <p>播放完成只代表本机播完。模型评审不能验证客户实际感受、录音质量和最终转化。</p>
+      <h3>接通时的验收标准</h3>
+      <p id="callCriteria"></p>
+    </details>
+    <div id="scoreList"></div>
+  </div>
+  <div class="foot">模型评审供复核。记录仅在本页保留，新对练接通后清空。</div>
+</dialog>
+<dialog id="turnCorrection" aria-labelledby="correctionTitle">
+  <div class="dialogHead row">
+    <h2 id="correctionTitle"><svg aria-hidden="true"><use href="#edit"/></svg>纠正这一轮</h2>
+    <div class="spacer"></div><span class="correction-turn" id="correctionTurn"></span>
+    <button id="closeCorrection" class="square" type="button" aria-label="关闭轮次纠正"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="scroll correction-body">
+    <div id="correctionContext" class="correction-context"></div>
+    <section id="correctionRecommendation" aria-labelledby="correctionRecommendationTitle" hidden>
+      <h3 id="correctionRecommendationTitle">本轮评分的原建议</h3>
+      <p id="correctionRecommendationText"></p>
+      <div class="row correction-recommendation-actions">
+        <button class="plain" id="skipCorrectionRecommendation" type="button">不采纳</button>
+        <button class="primary" id="adoptCorrectionRecommendation" type="button">原样采纳</button>
+      </div>
+    </section>
+    <form id="correctionForm">
+      <label for="correctionExpectation">这一轮应该怎么做？</label>
+      <textarea id="correctionExpectation" rows="3" maxlength="400" required placeholder="例如：先回答能不能发图片。没有图片时，可以口头说明，不要顺势追问配置。"></textarea>
+      <div class="row correction-actions"><div class="spacer"></div><button class="primary" id="proposeCorrection" type="submit">生成规则建议</button></div>
+    </form>
+    <section id="correctionSuggestion" hidden aria-labelledby="correctionSuggestionTitle">
+      <div class="row correction-section-head"><h3 id="correctionSuggestionTitle">建议改动</h3><div class="spacer"></div><strong id="correctionModule"></strong></div>
+      <p id="correctionReason"></p>
+      <div id="correctionRules" class="correction-pair">
+        <article><h4>当前规则</h4><p id="correctionBefore"></p></article>
+        <article><h4>建议规则</h4><p id="correctionAfter"></p></article>
+      </div>
+    </section>
+    <section id="correctionCases" hidden aria-labelledby="correctionCasesTitle">
+      <div class="row correction-section-head"><h3 id="correctionCasesTitle">试跑样本</h3></div>
+      <div id="correctionCaseInputs"></div>
+      <div class="row correction-actions"><div class="spacer"></div><button id="runCorrection" type="button">试跑原声与反例</button></div>
+    </section>
+    <div id="correctionResults" tabindex="-1" hidden></div>
+  </div>
+  <div class="foot row correction-footer">
+    <p id="correctionNotice" role="status" aria-live="polite"></p>
+    <div class="row"><button id="correctionRetry" type="button" hidden>重新生成建议</button><button id="correctionHistory" type="button" hidden>查看版本与回退</button><button class="primary" id="activateCorrection" type="button" hidden>确认下一通启用</button></div>
+  </div>
+</dialog>
+<dialog id="inspect" aria-labelledby="logTitle">
+  <div class="dialogHead row"><h2 id="logTitle"><svg><use href="#code"/></svg>本通实际模型请求</h2><div class="spacer"></div>
+    <button id="copyLog">复制整通记录</button><button data-close class="square" aria-label="关闭模型调用"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="row" id="logMeta"><div><span id="totals"></span><small id="callPromptVersion" hidden></small></div><div class="spacer"></div><button class="plain" id="expand">全部展开</button></div>
+  <div class="scroll" id="logList"></div>
+  <div class="foot" id="logFoot" role="status">按实际发起顺序显示，仅在当前页面保留。开场和本地直接回复可能不调用大模型。</div>
+</dialog>
+<dialog id="replyReason" aria-labelledby="replyReasonTitle">
+  <div class="dialogHead row">
+    <h2 id="replyReasonTitle"><svg aria-hidden="true"><use href="#code"/></svg>排查回复原因</h2>
+    <div class="spacer"></div>
+    <button data-close class="square" type="button" aria-label="关闭回复原因"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="scroll">
+    <section class="reason-played" aria-labelledby="replyReasonTextTitle">
+      <h3 id="replyReasonTextTitle">本句回复</h3>
+      <p id="replyReasonPlayback"></p>
+      <blockquote id="replyReasonText"></blockquote>
+    </section>
+    <div id="replyReasonProgram"></div>
+    <section id="replyReasonFindings" aria-labelledby="replyReasonFindingsTitle" hidden>
+      <h3 id="replyReasonFindingsTitle">可能影响这句的提示词</h3>
+      <ul id="replyReasonMatches"></ul>
+    </section>
+    <section aria-labelledby="replyReasonCallsTitle">
+      <h3 id="replyReasonCallsTitle">这句关联的模型请求</h3>
+      <p id="replyReasonCallsNote"></p>
+      <div id="replyReasonCalls"></div>
+    </section>
+  </div>
+  <div class="foot row reason-footer">
+    <p id="replyReasonStatus" role="status" aria-live="polite"></p>
+    <button id="runReplyReason" class="primary" type="button">分析可能影响的提示词</button>
+  </div>
+</dialog>
+<dialog id="reviseReply" aria-labelledby="reviseReplyTitle">
+  <div class="dialogHead row">
+    <h2 id="reviseReplyTitle"><svg aria-hidden="true"><use href="#edit"/></svg>教它下次怎么说</h2>
+    <div class="spacer"></div>
+    <button id="closeReviseReply" class="square" type="button" aria-label="关闭话术教学"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="scroll revise-body">
+    <dl class="revise-context">
+      <dt id="revisePreviousLabel" hidden>上一句实播</dt><dd id="revisePrevious" hidden></dd>
+      <dt id="reviseCustomerLabel" hidden>客户原话</dt><dd id="reviseCustomer" hidden></dd>
+      <dt>当时的话术</dt><dd id="reviseOriginal"></dd>
+    </dl>
+    <form id="reviseReplyForm">
+      <label for="revisedReply">下次的话术示范</label>
+      <span id="revisedReplyTarget" class="revise-target">写入「话术与决策 → 常用接法」</span>
+      <textarea id="revisedReply" rows="3" maxlength="240" aria-describedby="revisedReplyTarget" placeholder="遇到相似情况，你希望它怎么说？直接写一句示范。" required></textarea>
+      <div class="row revise-rule-head">
+        <label for="revisedRule">以后怎么接的规则</label>
+        <div class="spacer"></div>
+        <button id="deriveReplyRule" type="button">提炼规则</button>
+      </div>
+      <div id="reviseThinking" class="revise-thinking row" hidden>
+        <div class="revise-thinking-copy" aria-hidden="true">
+          <strong id="reviseThinkingTitle">深度思考中</strong>
+          <span>正在从示范中归纳适用场景和应答规则</span>
+        </div>
+        <div class="spacer"></div>
+        <button id="cancelReplyDerivation" type="button">取消提炼</button>
+      </div>
+      <span id="revisedRuleTarget" class="revise-target">写入「业务资料 → 应答要求」</span>
+      <textarea id="revisedRule" rows="3" maxlength="360" aria-describedby="revisedRuleTarget" placeholder="写下什么情况下用这种接法。你也可以请听序提炼，再自己修改。" required></textarea>
+      <label class="revise-scene" for="revisedScene">适用场景</label>
+      <span id="reviseSceneNote" class="revise-target">提炼时自动标注，可手动修改</span>
+      <input id="revisedScene" type="text" maxlength="32" aria-describedby="reviseSceneNote" placeholder="例如：客户问能不能发图片" required>
+    </form>
+    <div id="reviseDestinations" class="row" hidden>
+      <button type="button" data-revise-page="catalog">去看应答要求</button>
+      <button type="button" data-revise-page="scripts">去看常用接法</button>
+    </div>
+  </div>
+  <div class="foot row revise-foot">
+    <p id="reviseReplyStatus" role="status" aria-live="polite">写入后可在原输入框核对，再保存草稿。</p>
+    <button id="applyReplyRevision" class="primary" type="submit" form="reviseReplyForm">写入岗位草稿</button>
+  </div>
+</dialog>
+<dialog id="confirmBox"><h2 id="question"></h2><p id="impact"></p><div class="row"><div class="spacer"></div><button id="cancel">取消</button><button id="confirm" class="primary">确认</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
